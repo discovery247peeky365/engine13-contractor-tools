@@ -4,6 +4,8 @@
 
 Live tools: https://engine13-site.discoverrecovery365.workers.dev
 
+New here? Start with the [Starter Guide](docs/STARTER.md) — pick by problem, run one tool, done in 15 minutes.
+
 ## Screenshots
 
 |  |  |
@@ -72,7 +74,7 @@ The buy link is an affiliate/seller link — see the live site's Disclosure
 page. Estimates on the free tools are planning estimates, not tax,
 legal, or financial advice._
 
-Questions? See [docs/FAQ.md](docs/FAQ.md).
+Questions? See [docs/FAQ.md](docs/FAQ.md). Sharing the tools? Paste-ready drafts: [docs/LAUNCH_POSTS.md](docs/LAUNCH_POSTS.md).
 
 ## Who this is for
 
