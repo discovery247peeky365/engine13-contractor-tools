@@ -28,6 +28,15 @@ DSO aging snapshot, inventory count, and a price-increase notice template.
 Also in this repo: `SAMPLE-winter-emergency-pack.md` — an excerpt of the
 seasonal Winter Emergency Profit Pack (intake triage + safety rules).
 
+## Browse the tools & templates in this repo
+
+- [`tools/`](tools) — browse every free calculator and tracker page exactly as deployed
+- [`articles/`](articles) — the worked-example guides behind the calculators
+- [`templates/`](templates) — printable minis from the free sample pack (trackers, logs, checklists, and notices in plain text)
+
+Tip: GitHub renders the HTML tools as source — open the live versions at
+https://engine13-site.discoverrecovery365.workers.dev to use them.
+
 ## The full vault — $27 on Whop
 
 **2026 Contractor & Small Business AI Automation Vault**

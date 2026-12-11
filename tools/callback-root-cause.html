@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callback Root-Cause Tracker | Engine13</title>
+<meta name="description" content="Log warranty callbacks by cause — install, part, customer use, design, other — and see which fix is worth doing first. Free, private, in your browser.">
+<meta property="og:title" content="Callback Root-Cause Tracker | Engine13">
+<meta property="og:description" content="Tally callbacks by cause and price them. Illustrative defaults — replace with your log">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://engine13-site.discoverrecovery365.workers.dev/images/og-callback-root-cause.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Callback Root-Cause Tracker | Engine13">
+<meta name="twitter:image" content="https://engine13-site.discoverrecovery365.workers.dev/images/og-callback-root-cause.png">
+<style>
+:root{--ink:#17202a;--muted:#4b5b6a;--line:#cbd5e1;--bg:#fff;--accent:#0f5132;--accent2:#eef6f1;--grey:#94a3b8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{width:min(700px,calc(100% - 32px));margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:2px 6px;padding:8px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;color:var(--ink);text-decoration:none;border-radius:8px}
+nav a:hover{background:var(--accent2)}
+main{flex:1;padding:22px 0 44px}
+h1{font-size:2rem;line-height:1.15;margin:.15em 0 .35em}
+h2{font-size:1.25rem;line-height:1.25;margin:1.4em 0 .4em}
+h3{font-size:1.05rem;margin:1.1em 0 .3em}
+p{margin:.55em 0}
+.lede{font-size:1.12rem;color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.card a.title{font-weight:700;font-size:1.1rem}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:1px solid #64748b;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:96px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin:8px 8px 8px 0}
+button.primary,.btn.primary{background:var(--accent);color:#fff}
+.result{font-size:1.55rem;font-weight:750;line-height:1.25;margin:.4em 0}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar-label{flex:0 0 150px;font-size:.92rem}
+.bar-track{flex:1;height:18px;background:#eef2f7;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;background:#0f5132;width:0%}
+.bar-val{flex:0 0 86px;font-size:.9rem;text-align:right}
+details{margin:14px 0}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted)}
+footer nav a{color:var(--muted);padding:8px}
+:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+code{background:#f1f5f9;padding:2px 5px;border-radius:4px}
+@media (max-width:520px){h1{font-size:1.7rem}button,.btn{width:100%;margin-right:0}.bar-label{flex:0 0 108px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a href="/index.html">Home</a><a href="/tools/section-179-tax.html">Section 179</a><a href="/tools/profit-margin.html">Profit Margin</a><a href="/tools/missed-call-leak.html">Missed Calls</a><a href="/tools/crm-roi.html">CRM ROI</a><a href="/tools/rental-fee-saver.html">Rental Fees</a><a href="/tools/estimate-follow-up.html">Estimate Follow-Up</a><a href="/tools/no-show-cost.html">No-Show Cost</a><a href="/tools/review-revenue.html">Reviews</a><a href="/tools/scope-creep-cost.html">Scope Creep</a><a href="/tools/warranty-callback-cost.html">Warranty Callbacks</a><a href="/tools/estimate-options-builder.html">Options Builder</a><a href="/tools/billable-utilization.html">Utilization</a><a href="/tools/customer-reactivation.html">Reactivation</a><a href="/tools/callback-root-cause.html">Root Causes</a><a href="/tools/payment-recovery.html">Payment Recovery</a><a href="/tools/dso-calculator.html">DSO</a><a href="/tools/inventory-shrinkage.html">Inventory</a><a href="/tools/supplier-price-increase.html">Price Increases</a><a href="/tools/win-loss-debrief.html">Win/Loss</a><a href="/vault.html">Vault</a>
+</nav></div></header>
+<main><div class="wrap">
+
+<p><a href="/index.html">← All tools</a></p>
+<h1>Callback Root-Cause Tracker</h1>
+<p class="lede">“Callbacks are up” is a feeling. Which cause is up is a decision. Tally a month by cause, price it, fix the biggest bar first.</p>
+<section class="card">
+<label for="cause-install">Install / workmanship callbacks this month</label>
+<input id="cause-install" class="cause" type="number" inputmode="decimal" step="any" min="0" max="100000" value="4">
+<label for="cause-parts">Part / equipment failure callbacks</label>
+<input id="cause-parts" class="cause" type="number" inputmode="decimal" step="any" min="0" max="100000" value="3">
+<label for="cause-use">Customer use / misunderstanding callbacks</label>
+<input id="cause-use" class="cause" type="number" inputmode="decimal" step="any" min="0" max="100000" value="2">
+<label for="cause-design">Design / specification callbacks</label>
+<input id="cause-design" class="cause" type="number" inputmode="decimal" step="any" min="0" max="100000" value="1">
+<label for="cause-other">Other / undetermined callbacks</label>
+<input id="cause-other" class="cause" type="number" inputmode="decimal" step="any" min="0" max="100000" value="0">
+<label for="avg-cost">Average cost per callback — labor + parts + drive ($)</label>
+<input id="avg-cost" type="number" inputmode="decimal" step="any" min="0" max="1000000" value="160">
+<p class="result" id="result-total" aria-live="polite">—</p>
+<p id="result-detail"></p>
+<div id="cause-bars" aria-label="Callbacks by cause"></div>
+<label for="tracker-summary">Your tracker summary (updates as you type — copy or email it below)</label>
+<textarea id="tracker-summary" readonly rows="7"></textarea>
+<button type="button" class="primary" id="copy-tracker">Copy My Tracker Summary</button>
+<span id="copy-status" role="status"></span>
+</section>
+<section>
+<h2>How to use it honestly</h2>
+<ol>
+<li><strong>Tag every callback the day it happens</strong> with one primary cause. “Other” should stay small — if it grows, your tags are too vague.</li>
+<li><strong>Count a normal month</strong>, not the worst week you remember.</li>
+<li><strong>Fix the biggest bar’s cause</strong> (a start-up checklist, a part swap, a clearer customer handover), then re-tally next month against this baseline.</li>
+<li>Honour legitimate warranty work throughout — this tracker exists to reduce causes, never to refuse covered work.</li>
+</ol>
+<p class="small">Defaults above are an illustrative example (10 callbacks, $1,600/mo at $160 each), not your data. Everything is calculated in your browser; nothing leaves this page unless you copy the summary yourself or submit the optional email form below (which sends the summary text with your submission).</p>
+</section>
+<section><h2>Questions, answered</h2>
+<details><summary>What if a callback has two causes?</summary><p>Pick the primary cause you could most plausibly have prevented, and note the secondary in your job log. One tag per callback keeps the tally honest and the bars comparable month to month.</p></details>
+<details><summary>Which cause should I fix first?</summary><p>Usually the biggest bar — but weight it by cost: a rare $800 part failure can outrank ten $80 adjustments. The summary prices each cause for exactly that judgement.</p></details>
+<details><summary>“Customer use” sounds like blaming customers.</summary><p>It isn’t blame — it’s a handover signal. If “use” is your biggest bar, clearer instructions, a walkthrough, or a label at the equipment is likely the fix, and it is entirely yours to make.</p></details>
+</section>
+<section class="card">
+<h2>Email me this tracker (optional)</h2>
+<p>Optional: get this tracker summary by email. The form goes to Web3Forms and includes the summary text above; or use the copy button — no form needed.</p>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="1d188b77-02cf-41b9-881b-8ba0fd347e39">
+<input type="hidden" name="subject" value="My callback root-cause tracker">
+<input type="hidden" name="redirect" value="false">
+<label for="message">Tracker summary</label>
+<textarea id="message" name="message" readonly rows="6"></textarea>
+<label for="email">Email address</label>
+<input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+<button type="submit" class="primary">Email My Tracker</button>
+</form>
+</section>
+<section class="card" aria-label="Vault offer">
+<h2>3 Free Prompts Sample + Unlock Full 50-Prompt Vault</h2>
+<p>Start with three prompts from the vault — copy them today:</p>
+<ol><li><strong>Estimate follow-up email, touch 1.</strong> Write a short, friendly follow-up email for an estimate I sent for {{job}} to {{customer_name}}. Reference {{estimate_total}} and one specific detail from the scope. Ask what questions they have and offer two call times.…</li><li><strong>Pre-quote clarification questions.</strong> Before I write an estimate for {{job_type}}, list the 8 questions I should ask {{customer_name}} so the quote is accurate and there are no surprises later. Group them into site conditions, materials, timeline, and approv…</li><li><strong>One-page quote summary.</strong> Turn these notes into a clean one-page quote summary a homeowner can approve today: {{raw_notes}}. Include scope, exclusions, materials, price {{estimate_total}}, deposit, and start window. Use plain language and a clear…</li></ol>
+<p><a class="btn primary" href="/go/vault">Unlock the Full 50-Prompt Vault</a></p>
+<p>Not ready for the full vault? <a href="/free-sample.html">Start with the free 3-prompt sample pack →</a></p>
+<p class="small">The vault link is an affiliate link — see our <a href="/disclosure.html">Disclosure</a>.</p>
+</section>
+<section><h2>More tools</h2><ul><li><a href="/tools/section-179-tax.html">Section 179 Tax Savings Calculator</a></li><li><a href="/tools/profit-margin.html">Profit Margin Calculator</a></li><li><a href="/tools/missed-call-leak.html">Missed Call Leak Calculator</a></li><li><a href="/tools/crm-roi.html">CRM ROI Calculator</a></li><li><a href="/tools/rental-fee-saver.html">Rental Fee Saver Calculator</a></li><li><a href="/tools/estimate-follow-up.html">Estimate Follow-Up Calculator</a></li><li><a href="/tools/no-show-cost.html">No-Show Cost Calculator</a></li><li><a href="/tools/review-revenue.html">Review Revenue Calculator</a></li><li><a href="/tools/scope-creep-cost.html">Scope Creep Cost Calculator</a></li><li><a href="/tools/warranty-callback-cost.html">Warranty Callback Cost Calculator</a></li><li><a href="/tools/estimate-options-builder.html">Estimate Options Builder</a></li><li><a href="/tools/billable-utilization.html">Billable Utilization Calculator</a></li><li><a href="/tools/customer-reactivation.html">Customer Reactivation Calculator</a></li><li><a href="/tools/callback-root-cause.html">Callback Root-Cause Tracker</a></li><li><a href="/tools/payment-recovery.html">Failed Payment Recovery Calculator</a></li><li><a href="/tools/dso-calculator.html">Days Sales Outstanding Calculator</a></li><li><a href="/tools/inventory-shrinkage.html">Inventory Shrinkage Calculator</a></li><li><a href="/tools/supplier-price-increase.html">Supplier Price Increase Calculator</a></li><li><a href="/tools/win-loss-debrief.html">Win/Loss Debrief Tracker</a></li></ul></section>
+<script>
+
+(function(){
+"use strict";
+var causes=[
+ {id:"cause-install",label:"Install / workmanship"},
+ {id:"cause-parts",label:"Part / equipment failure"},
+ {id:"cause-use",label:"Customer use / misunderstanding"},
+ {id:"cause-design",label:"Design / specification"},
+ {id:"cause-other",label:"Other / undetermined"}
+];
+var costEl=document.getElementById("avg-cost");
+var out=document.getElementById("result-total"),det=document.getElementById("result-detail");
+var bars=document.getElementById("cause-bars");
+var fb=document.getElementById("tracker-summary"),msg=document.getElementById("message");
+var status=document.getElementById("copy-status");
+function num(v,min,max,d){var n=Number(v);return isFinite(n)?Math.min(max,Math.max(min,n)):d;}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function pct(n){return n.toFixed(1)+"%";}
+function update(){
+var cost=num(costEl.value,0,1000000,160);
+var rows=causes.map(function(c){
+ var el=document.getElementById(c.id);
+ var n=num(el.value,0,100000,0);
+ return {label:c.label,n:n};
+});
+var total=rows.reduce(function(a,r){return a+r.n;},0);
+var totalCost=total*cost;
+var top=rows.slice().sort(function(a,b){return b.n-a.n;})[0];
+out.textContent=total+" callbacks · "+money(totalCost)+" / month";
+det.textContent="That's "+money(totalCost*12)+" a year at this pace. Biggest bar: "+(top?top.label:"—")+" ("+(top?Math.round(top.n):0)+"). Fix that cause first, then re-tally next month against this baseline. Honour legitimate warranty work throughout.";
+var maxN=Math.max(1,total);
+bars.innerHTML="";
+rows.forEach(function(r){
+ var row=document.createElement("div");row.className="bar-row";
+ var lab=document.createElement("div");lab.className="bar-label";lab.textContent=r.label;
+ var track=document.createElement("div");track.className="bar-track";
+ var fill=document.createElement("div");fill.className="bar-fill";
+ fill.style.width=(total>0?(r.n/maxN*100):0)+"%";
+ track.appendChild(fill);
+ var val=document.createElement("div");val.className="bar-val";
+ val.textContent=r.n+" · "+money(r.n*cost);
+ row.appendChild(lab);row.appendChild(track);row.appendChild(val);
+ bars.appendChild(row);
+});
+var lines=["Callback root-cause tracker","Average cost/callback: "+money(cost),"Total: "+total+" callbacks = "+money(totalCost)+"/mo ("+money(totalCost*12)+"/yr)"];
+rows.forEach(function(r){
+ var share=total>0?pct(r.n/total*100):pct(0);
+ lines.push("- "+r.label+": "+r.n+" ("+share+", "+money(r.n*cost)+")");
+});
+lines.push("Top cause: "+(top?top.label:"—"));
+var text=lines.join("\n");
+fb.value=text;msg.value=text;
+}
+causes.forEach(function(c){
+ document.getElementById(c.id).addEventListener("input",update);
+});
+costEl.addEventListener("input",update);
+document.getElementById("copy-tracker").addEventListener("click",async function(){
+ try{await navigator.clipboard.writeText(fb.value);status.textContent="Tracker summary copied.";}
+ catch(e){status.textContent="Copy from the box on this page.";}
+});
+update();
+})();
+
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclosure.html">Disclosure</a><a href="/vault.html">Vault</a></nav>
+<p class="small">Estimates only — not tax, legal, or financial advice. Verify figures for your situation before acting.</p>
+</div></footer>
+</body>
+</html>
