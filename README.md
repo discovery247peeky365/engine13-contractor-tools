@@ -8,9 +8,10 @@ New here? Start with the [Starter Guide](docs/STARTER.md) — pick by problem, r
 
 ## En español / Spanish tools & starter quiz
 
-- Quiz: [Which tool first?](quiz.html) (live version: https://engine13-site.discoverrecovery365.workers.dev/quiz.html) — plus an email-my-result form on the live page
+- Quiz: [Which tool first?](quiz.html) · [¿Qué herramienta uso primero? (quiz-es.html)](quiz-es.html) (live: https://engine13-site.discoverrecovery365.workers.dev/quiz.html) — plus an email-my-result form on the live page
+- [Guía de inicio en español](docs/STARTER-ES.md)
 - Spanish calculators: [Presupuestos](tools/estimate-follow-up-es.html) · [Llamadas perdidas](tools/missed-call-leak-es.html) · [Margen de ganancia](tools/profit-margin-es.html) · [DSO](tools/dso-calculator-es.html) · [Utilización facturable](tools/billable-utilization-es.html) · [Reactivación de clientes](tools/customer-reactivation-es.html)
-- Printable PDFs of every tracker mini: [`downloads/minis/`](downloads/minis)
+- Printable PDFs of every tracker mini: [`downloads/minis/`](downloads/minis) — plus the combined [`downloads/printable-trackers-workbook.pdf`](downloads/printable-trackers-workbook.pdf)
 
 ## Screenshots
 
