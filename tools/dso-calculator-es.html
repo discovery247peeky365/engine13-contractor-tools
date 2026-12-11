@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora DSO: días de ventas pendientes | Engine13</title>
+<meta name="description" content="Saldo por cobrar ÷ ventas a crédito anuales × 365 = días de ventas pendientes. Ejemplo: $89,000 ÷ $720,000 × 365 ≈ 45 días, ilustrativo.">
+<link rel="alternate" hreflang="en" href="/tools/dso-calculator.html">
+<link rel="alternate" hreflang="es" href="/tools/dso-calculator-es.html">
+<meta property="og:title" content="Calculadora DSO | Engine13">
+<meta property="og:description" content="$89,000 por cobrar sobre $720,000 de ventas ≈ 45 días. Ilustrativo — use su saldo real">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#17202a;--muted:#4b5b6a;--line:#cbd5e1;--bg:#fff;--accent:#0f5132;--accent2:#eef6f1;--grey:#94a3b8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{width:min(700px,calc(100% - 32px));margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:2px 6px;padding:8px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;color:var(--ink);text-decoration:none;border-radius:8px}
+nav a:hover{background:var(--accent2)}
+main{flex:1;padding:22px 0 44px}
+h1{font-size:2rem;line-height:1.15;margin:.15em 0 .35em}
+h2{font-size:1.25rem;line-height:1.25;margin:1.4em 0 .4em}
+p{margin:.55em 0}
+.lede{font-size:1.12rem;color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:1px solid #64748b;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:96px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin:8px 8px 8px 0}
+button.primary,.btn.primary{background:var(--accent);color:#fff}
+.result{font-size:1.55rem;font-weight:750;line-height:1.25;margin:.4em 0}
+svg{width:100%;height:auto;display:block;background:#f8fafc;border:1px solid var(--line);border-radius:8px}
+details{margin:14px 0}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted)}
+footer nav a{color:var(--muted);padding:8px}
+:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+@media (max-width:520px){h1{font-size:1.7rem}button,.btn{width:100%;margin-right:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Principal">
+<a href="/index.html">Inicio</a><a href="/tools/profit-margin-es.html">Margen</a><a href="/tools/missed-call-leak-es.html">Llamadas perdidas</a><a href="/tools/estimate-follow-up-es.html">Presupuestos</a><a href="/tools/dso-calculator-es.html">DSO</a><a href="/tools/billable-utilization-es.html">Utilización</a><a href="/tools/customer-reactivation-es.html">Reactivación</a><a href="/tools/dso-calculator.html">English</a><a href="/vault.html">Vault</a>
+</nav></div></header>
+<main><div class="wrap">
+
+<p><a href="/index.html">← Todas las herramientas</a> · <a href="/tools/dso-calculator.html">English version</a></p>
+<h1>Calculadora DSO: días de ventas pendientes</h1>
+<p class="lede">¿Ganancias en papel pero sin efectivo en el banco? El DSO dice cuántos días de ventas están atrapados en cuentas por cobrar.</p>
+<section class="card">
+<label for="input-primary">Saldo de cuentas por cobrar ahora ($)</label>
+<input id="input-primary" type="number" inputmode="decimal" step="any" min="0" max="100000000" value="89000">
+<label for="input-secondary">Ventas a crédito anuales — últimos 12 meses ($)</label>
+<input id="input-secondary" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="720000">
+<p class="result" id="result-total" aria-live="polite">—</p>
+<p id="result-detail"></p>
+<svg id="chart-svg" viewBox="0 0 320 160" role="img" aria-label="Gráfico de barras comparando saldo actual y escenario a 30 días">
+<line x1="20" y1="130" x2="300" y2="130" stroke="#64748b" stroke-width="1"/>
+<rect id="chart-bar-a" x="70" y="60" width="70" height="70" fill="#0f5132"/>
+<rect id="chart-bar-b" x="180" y="80" width="70" height="50" fill="#94a3b8"/>
+<text id="chart-label-a" x="105" y="148" text-anchor="middle" font-size="11" fill="#17202a">A</text>
+<text id="chart-label-b" x="215" y="148" text-anchor="middle" font-size="11" fill="#17202a">B</text>
+<text id="chart-value-a" x="105" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#17202a"></text>
+<text id="chart-value-b" x="215" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#17202a"></text>
+</svg>
+<label for="share-link">Enlace para compartir este resultado exacto</label>
+<input id="share-link" type="text" readonly value="">
+<button type="button" class="primary" id="copy-share">Copiar enlace</button>
+<span id="copy-status" role="status"></span>
+</section>
+<section>
+<h2>Cómo funciona esta estimación</h2><p>DSO = cuentas por cobrar ÷ ventas a crédito anuales × 365. Convierte su saldo por cobrar en “días de ventas aún sin pagar”. Use la foto del saldo de hoy y los ingresos a crédito de los últimos 12 meses.</p>
+<h2>Revise antes de actuar</h2><ul><li>Su saldo por cobrar de hoy (no el del cierre anterior)</li><li>Solo ventas a crédito — el trabajo pagado de inmediato no va en el denominador</li><li>Sus cubetas de antigüedad: ¿está creciendo la cola de 61+ días?</li></ul>
+<p class="small">Esto es una razón de planificación, no asesoría financiera. Sus números se calculan en su navegador; nada se envía a ningún lado a menos que usted envíe el formulario opcional o comparta el enlace — y el enlace solo lleva los dos números (?p=…&amp;s=…), así que nunca ponga datos personales en él.</p>
+</section>
+<section><h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo se calcula el DSO?</summary><p>$89,000 ÷ $720,000 × 365 ≈ 45.1 días. La segunda barra muestra el saldo que implicaría un ritmo de 30 días (unos $59,178).</p></details>
+<details><summary>¿Qué cifra de ventas debo usar?</summary><p>Ventas a crédito de los últimos 12 meses. En negocios de temporada, doce meses completos son más honestos que anualizar un mes ocupado.</p></details>
+<details><summary>¿Un DSO menor siempre es mejor?</summary><p>No automáticamente. Cobrar con demasiada presión puede costar relaciones. Observe la tendencia y la cubeta de 61+ días: ahí es donde el efectivo se olvida.</p></details>
+</section>
+<section class="card">
+<h2>Envíeme este resumen por correo (opcional)</h2>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="1d188b77-02cf-41b9-881b-8ba0fd347e39">
+<input type="hidden" name="subject" value="Mi estimación de DSO">
+<input type="hidden" name="redirect" value="false">
+<label for="email">Correo electrónico</label>
+<input id="email" type="email" name="email" required autocomplete="email" placeholder="usted@ejemplo.com">
+<button type="submit" class="primary">Enviar mi resumen</button>
+</form>
+<details><summary>Alternativa instantánea — sin formulario</summary>
+<label for="breakdown-fallback">Su resumen (se actualiza mientras escribe)</label>
+<textarea id="breakdown-fallback" readonly rows="5"></textarea>
+<button type="button" id="copy-breakdown">Copiar mi resumen</button>
+<span id="breakdown-status" role="status"></span>
+</details>
+</section>
+<section class="card" aria-label="Oferta del vault">
+<h2>Muestra gratis de 3 prompts + Vault completo de 50 prompts</h2>
+<p><a class="btn primary" href="/go/vault">Desbloquear el Vault completo</a></p>
+<p>¿Aún no está listo? <a href="/free-sample.html">Empiece con el paquete gratis de 3 prompts →</a></p>
+<p class="small">El enlace del vault es un enlace de afiliado — vea nuestra <a href="/disclosure.html">página de divulgación</a>.</p>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+<nav aria-label="Legal"><a href="/privacy.html">Privacidad</a><a href="/terms.html">Términos</a><a href="/disclosure.html">Divulgación</a><a href="/vault.html">Vault</a></nav>
+<p class="small">Solo estimaciones — no es asesoría fiscal, legal ni financiera. Verifique las cifras para su situación antes de actuar.</p>
+</div></footer>
+<script>
+
+(function(){
+"use strict";
+var CFG={"pMin": 0, "pMax": 100000000, "pDef": 89000, "sMin": 0, "sMax": 1000000000, "sDef": 720000, "title": "Mi estimación de DSO"};
+var pEl=document.getElementById("input-primary"),sEl=document.getElementById("input-secondary");
+var out=document.getElementById("result-total"),det=document.getElementById("result-detail");
+var barA=document.getElementById("chart-bar-a"),barB=document.getElementById("chart-bar-b");
+var labA=document.getElementById("chart-label-a"),labB=document.getElementById("chart-label-b");
+var valA=document.getElementById("chart-value-a"),valB=document.getElementById("chart-value-b");
+var fb=document.getElementById("breakdown-fallback"),share=document.getElementById("share-link");
+var status=document.getElementById("copy-status"),status2=document.getElementById("breakdown-status");
+function num(v,min,max,d){var n=Number(v);return isFinite(n)?Math.min(max,Math.max(min,n)):d;}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function compute(p,s){var dso=s>0?(p/s*365):0;var target=s*30/365;var diff=p-target;var tail=diff>=0?("A un ritmo de 30 días, el saldo sería "+money(target)+" — una diferencia de "+money(diff)+". Solo escenario; sus términos y relaciones fijan qué tan rápido puede moverse con honestidad.") : ("A un ritmo de 30 días, el saldo sería "+money(target)+" — hoy ya está "+money(-diff)+" por debajo de ese ritmo. Proteja el hábito (facturas el mismo día, revisión semanal) que lo mantiene ahí.");return{total:dso.toFixed(1)+" días de ventas pendientes",detail:money(p)+" por cobrar sobre "+money(s)+" de ventas a crédito anuales son "+dso.toFixed(1)+" días de ventas sin pagar. "+tail,aAmt:p,bAmt:target,aLabel:"Saldo actual",bLabel:"Saldo a 30 días",aValue:money(p),bValue:money(target)};}
+var params=new URLSearchParams(window.location.search);
+if(params.has("p"))pEl.value=String(num(params.get("p"),CFG.pMin,CFG.pMax,CFG.pDef));
+if(params.has("s"))sEl.value=String(num(params.get("s"),CFG.sMin,CFG.sMax,CFG.sDef));
+function shareUrl(p,s){var u=new URL(window.location.href);u.searchParams.set("p",String(p));u.searchParams.set("s",String(s));return u;}
+function update(){
+var p=num(pEl.value,CFG.pMin,CFG.pMax,CFG.pDef),s=num(sEl.value,CFG.sMin,CFG.sMax,CFG.sDef);
+var r=compute(p,s);
+out.textContent=r.total;det.textContent=r.detail;
+var mx=Math.max(1,Number(r.aAmt)||0,Number(r.bAmt)||0);
+var hA=Math.max(2,(Number(r.aAmt)||0)/mx*100),hB=Math.max(2,(Number(r.bAmt)||0)/mx*100);
+barA.setAttribute("height",String(hA));barA.setAttribute("y",String(130-hA));
+barB.setAttribute("height",String(hB));barB.setAttribute("y",String(130-hB));
+labA.textContent=r.aLabel;labB.textContent=r.bLabel;valA.textContent=r.aValue;valB.textContent=r.bValue;
+var u=shareUrl(p,s);
+share.value=u.toString();
+try{window.history.replaceState(null,"",u);}catch(e){}
+fb.value=CFG.title+"\nPrincipal: "+p+"\nSecundario: "+s+"\n"+r.total+"\n"+r.detail+"\nEnlace: "+u.toString();
+}
+pEl.addEventListener("input",update);sEl.addEventListener("input",update);
+async function copyText(text,el,msg){
+try{await navigator.clipboard.writeText(text);el.textContent=msg;}
+catch(e){el.textContent="Copie desde el cuadro en esta página.";}
+}
+document.getElementById("copy-share").addEventListener("click",function(){copyText(share.value,status,"Enlace copiado — péguelo en cualquier lugar para reabrir este resultado exacto.");});
+document.getElementById("copy-breakdown").addEventListener("click",function(){copyText(fb.value,status2,"Resumen copiado.");});
+update();
+})();
+
+</script>
+</body>
+</html>

@@ -6,6 +6,12 @@ Live tools: https://engine13-site.discoverrecovery365.workers.dev
 
 New here? Start with the [Starter Guide](docs/STARTER.md) — pick by problem, run one tool, done in 15 minutes.
 
+## En español / Spanish tools & starter quiz
+
+- Quiz: [Which tool first?](quiz.html) (live version: https://engine13-site.discoverrecovery365.workers.dev/quiz.html) — plus an email-my-result form on the live page
+- Spanish calculators: [Presupuestos](tools/estimate-follow-up-es.html) · [Llamadas perdidas](tools/missed-call-leak-es.html) · [Margen de ganancia](tools/profit-margin-es.html) · [DSO](tools/dso-calculator-es.html) · [Utilización facturable](tools/billable-utilization-es.html) · [Reactivación de clientes](tools/customer-reactivation-es.html)
+- Printable PDFs of every tracker mini: [`downloads/minis/`](downloads/minis)
+
 ## Screenshots
 
 |  |  |
