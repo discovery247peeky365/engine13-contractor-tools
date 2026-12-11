@@ -1,0 +1,47 @@
+name: Request a calculator
+description: Propose a new free calculator or tracker (two numbers in, one clear result out)
+title: "[Calculator request]: "
+labels: ["calculator-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every Engine13 tool follows the same shape: **two numbers you actually know → one result you can act on.**
+        The more specific your two numbers, the more buildable the request.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The decision you're trying to make
+      description: What will you do differently with the answer? e.g. "Decide whether after-hours fees cover our on-call costs."
+      placeholder: e.g. Whether to raise our minimum service-call fee before winter
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: The two numbers you'd enter
+      description: Name the exact two inputs (with units) a user would know from their own records.
+      placeholder: |
+        1. Number of after-hours calls per month
+        2. Average cost per after-hours call-out ($)
+    validations:
+      required: true
+  - type: input
+    id: trade
+    attributes:
+      label: Your trade / business type (optional)
+      placeholder: e.g. HVAC, plumbing, electrical, landscaping, property management
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you estimate this today? (optional)
+      placeholder: Spreadsheet, gut feel, accountant, not at all…
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before submitting
+      options:
+        - label: I haven't included any private customer data, phone numbers, or card details.
+          required: true
+        - label: I understand the tools are planning estimates, not tax, legal, or financial advice.
+          required: true

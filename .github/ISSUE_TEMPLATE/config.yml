@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Starter guide — which tool first?
+    url: https://github.com/discovery247peeky365/engine13-contractor-tools/blob/main/docs/STARTER.md
+    about: Pick your calculator by problem before opening an issue
+  - name: FAQ
+    url: https://github.com/discovery247peeky365/engine13-contractor-tools/blob/main/docs/FAQ.md
+    about: Formats, delivery, updates, refunds, and honest limits

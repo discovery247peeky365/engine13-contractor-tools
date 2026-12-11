@@ -74,7 +74,7 @@ The buy link is an affiliate/seller link — see the live site's Disclosure
 page. Estimates on the free tools are planning estimates, not tax,
 legal, or financial advice._
 
-Questions? See [docs/FAQ.md](docs/FAQ.md). Sharing the tools? Paste-ready drafts: [docs/LAUNCH_POSTS.md](docs/LAUNCH_POSTS.md).
+Questions? See [docs/FAQ.md](docs/FAQ.md). Sharing the tools? Paste-ready drafts: [docs/LAUNCH_POSTS.md](docs/LAUNCH_POSTS.md). Build log & next steps: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Who this is for
 
