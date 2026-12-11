@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ahorro en comisiones de alquiler | Engine13</title>
+<meta name="description" content="Compare las comisiones de la plataforma con un costo de referencia del 3% para reservas directas. Ejemplo: $6,000 al 15% frente al 3% = $720 al mes antes de los gastos de marketing.">
+<meta property="og:title" content="Calculadora de ahorro en comisiones de alquiler | Engine13">
+<meta property="og:description" content="$6,000 al 15% frente al 3% de referencia para reservas directas. Antes de sus propios gastos de marketing">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://engine13-site.discoverrecovery365.workers.dev/images/og-rental-fee-saver.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora de ahorro en comisiones de alquiler | Engine13">
+<meta name="twitter:image" content="https://engine13-site.discoverrecovery365.workers.dev/images/og-rental-fee-saver.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rental Fee Saver Calculator","description":"Compare your current rental-platform fee against a 3% direct-booking benchmark and see the monthly saving.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"/tools/rental-fee-saver.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the saving calculated?","acceptedAnswer":{"@type":"Answer","text":"Current fee minus a flat 3% benchmark. Defaults: $6,000 at 15% ($900) vs. 3% ($180) = $720/month ($8,640/year) before marketing."}},{"@type":"Question","name":"Is 3% what direct booking will cost me?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. It's a comparison benchmark; your real direct cost includes your marketing and time, and may differ."}},{"@type":"Question","name":"Will I definitely save $720/month going direct?","acceptedAnswer":{"@type":"Answer","text":"Only if the same bookings move direct at 3%. Check your blended fee and any platform/contract limits first."}},{"@type":"Question","name":"Is this professional financial advice?","acceptedAnswer":{"@type":"Answer","text":"No — a comparison estimate. Verify fees, direct costs, and limits with a qualified professional before switching channels."}}]}</script>
+<style>
+:root{--ink:#17202a;--muted:#4b5b6a;--line:#cbd5e1;--bg:#fff;--accent:#0f5132;--accent2:#eef6f1;--grey:#94a3b8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{width:min(700px,calc(100% - 32px));margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:2px 6px;padding:8px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;color:var(--ink);text-decoration:none;border-radius:8px}
+nav a:hover{background:var(--accent2)}
+main{flex:1;padding:22px 0 44px}
+h1{font-size:2rem;line-height:1.15;margin:.15em 0 .35em}
+h2{font-size:1.25rem;line-height:1.25;margin:1.4em 0 .4em}
+h3{font-size:1.05rem;margin:1.1em 0 .3em}
+p{margin:.55em 0}
+.lede{font-size:1.12rem;color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.card a.title{font-weight:700;font-size:1.1rem}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:1px solid #64748b;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:96px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin:8px 8px 8px 0}
+button.primary,.btn.primary{background:var(--accent);color:#fff}
+.result{font-size:1.55rem;font-weight:750;line-height:1.25;margin:.4em 0}
+svg{width:100%;height:auto;display:block;background:#f8fafc;border:1px solid var(--line);border-radius:8px}
+details{margin:14px 0}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted)}
+footer nav a{color:var(--muted);padding:8px}
+:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+code{background:#f1f5f9;padding:2px 5px;border-radius:4px}
+blockquote{border-left:4px solid var(--line);margin:10px 0;padding:4px 14px;color:#243447}
+@media (max-width:520px){h1{font-size:1.7rem}button,.btn{width:100%;margin-right:0}}
+</style>
+<link rel="alternate" hreflang="en" href="/tools/rental-fee-saver.html">
+<link rel="alternate" hreflang="es" href="/tools/rental-fee-saver-es.html">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Navegación principal">
+<a href="/index.html">Inicio</a><a href="/tools/section-179-tax.html">Sección 179</a><a href="/tools/profit-margin.html">Margen de ganancia</a><a href="/tools/missed-call-leak.html">Llamadas perdidas</a><a href="/tools/crm-roi.html">ROI del CRM</a><a href="/tools/rental-fee-saver.html">Comisiones de alquiler</a><a href="/tools/estimate-follow-up.html">Seguimiento de cotizaciones</a><a href="/tools/no-show-cost.html">Costo de inasistencias</a><a href="/tools/review-revenue.html">Reseñas</a><a href="/tools/scope-creep-cost.html">Ampliación del alcance</a><a href="/tools/warranty-callback-cost.html">Visitas por garantía</a><a href="/tools/estimate-options-builder.html">Generador de opciones</a><a href="/tools/billable-utilization.html">Utilización facturable</a><a href="/tools/customer-reactivation.html">Reactivación</a><a href="/tools/callback-root-cause.html">Causas raíz</a><a href="/tools/payment-recovery.html">Recuperación de pagos</a><a href="/tools/dso-calculator.html">DSO</a><a href="/tools/inventory-shrinkage.html">Inventario</a><a href="/tools/supplier-price-increase.html">Aumentos de precios</a><a href="/tools/win-loss-debrief.html">Ganadas y perdidas</a><a href="/vault.html">Biblioteca</a>
+</nav></div></header>
+<main><div class="wrap">
+
+<p><a href="/index.html">← Todas las herramientas</a></p>
+<h1>Calculadora de ahorro en comisiones de alquiler</h1>
+<p class="lede">Las comisiones de la plataforma reducen lo que usted gana con cada reserva. Compare lo que paga ahora con un costo de referencia del 3% para reservas directas y vea la diferencia mensual.</p>
+<section class="card">
+<label for="input-primary">Ingresos mensuales por reservas ($)</label>
+<input id="input-primary" type="number" inputmode="decimal" step="any" min="0" max="10000000" value="6000">
+<label for="input-secondary">Comisión actual de la plataforma (%)</label>
+<input id="input-secondary" type="number" inputmode="decimal" step="any" min="0" max="40" value="15">
+<p class="result" id="result-total" aria-live="polite">—</p>
+<p id="result-detail"></p>
+<svg id="chart-svg" viewBox="0 0 320 160" role="img" aria-label="Gráfico de barras que compara los dos montos">
+<line x1="20" y1="130" x2="300" y2="130" stroke="#64748b" stroke-width="1"/>
+<rect id="chart-bar-a" x="70" y="60" width="70" height="70" fill="#0f5132"/>
+<rect id="chart-bar-b" x="180" y="80" width="70" height="50" fill="#94a3b8"/>
+<text id="chart-label-a" x="105" y="148" text-anchor="middle" font-size="11" fill="#17202a">A</text>
+<text id="chart-label-b" x="215" y="148" text-anchor="middle" font-size="11" fill="#17202a">B</text>
+<text id="chart-value-a" x="105" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#17202a"></text>
+<text id="chart-value-b" x="215" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#17202a"></text>
+</svg>
+<label for="share-link">Enlace para compartir este resultado exacto</label>
+<input id="share-link" type="text" readonly value="">
+<button type="button" class="primary" id="copy-share">Copiar el enlace para compartir el resultado</button>
+<span id="copy-status" role="status"></span>
+</section>
+<section>
+<h2>Cómo funciona esta estimación</h2><p>Ingrese sus ingresos mensuales por reservas y el porcentaje total que le cobra actualmente la plataforma. Para la comparación se usa un costo fijo del 3% para reservas directas; el costo real incluye sus propios gastos de marketing.</p>
+<h2>Qué revisar antes de tomar una decisión</h2><ul><li>El porcentaje total que realmente paga, incluidos los cargos por servicio, limpieza y procesamiento de pagos</li><li>Cuánto le cuesta realmente, en publicidad y tiempo, conseguir que los huéspedes reserven directamente</li><li>Cualquier restricción a las reservas directas establecida en el contrato o en las políticas de la plataforma</li></ul>
+<p class="small">Esta estimación sirve para planificar y no constituye asesoramiento profesional. Los cálculos se realizan en su navegador. No se envía nada a ningún sitio a menos que usted envíe el formulario opcional de abajo o comparta el enlace. El enlace solo contiene los dos valores de arriba (?p=…&amp;s=…), así que no ingrese datos personales en esos campos.</p>
+</section>
+<section><h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo se calcula el ahorro?</summary><p>Se resta de la comisión actual el costo de referencia fijo del 3%. Con los valores predeterminados: $6,000 al 15% ($900) frente al 3% ($180) = $720 al mes ($8,640 al año) antes de los gastos de marketing.</p></details>
+<details><summary>¿Las reservas directas me costarán un 3%?</summary><p>No necesariamente. Es un valor de referencia para la comparación. Su costo real puede variar e incluye sus gastos de marketing y el tiempo que usted dedica.</p></details>
+<details><summary>¿Es seguro que ahorraré $720 al mes con las reservas directas?</summary><p>Solo si consigue las mismas reservas de forma directa a un costo del 3%. Revise primero el porcentaje total que paga y las restricciones de la plataforma o del contrato.</p></details>
+<details><summary>¿Esto constituye asesoramiento financiero profesional?</summary><p>No. Es una estimación para comparar opciones. Verifique las comisiones, los costos de las reservas directas y las restricciones con un profesional calificado antes de cambiar de canal.</p></details>
+</section>
+<p><strong>Guía:</strong> <a href="/articles/rental-fees-direct-math.html">Lea la guía sobre comisiones de alquiler →</a></p>
+<section class="card">
+<h2>Reciba este desglose por correo electrónico (opcional)</h2>
+<p>Si lo desea, puede recibir este desglose por correo electrónico. El formulario se envía mediante Web3Forms. También puede copiarlo de inmediato más abajo, sin usar el formulario.</p>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="1d188b77-02cf-41b9-881b-8ba0fd347e39">
+<input type="hidden" name="subject" value="My rental fee savings estimate">
+<input type="hidden" name="redirect" value="false">
+<label for="email">Dirección de correo electrónico</label>
+<input id="email" type="email" name="email" required autocomplete="email" placeholder="nombre@example.com">
+<button type="submit" class="primary">Enviarme el desglose por correo</button>
+</form>
+<details><summary>Copie el desglose al instante, sin formularios ni esperas</summary>
+<label for="breakdown-fallback">Su desglose (se actualiza a medida que escribe)</label>
+<textarea id="breakdown-fallback" readonly rows="5"></textarea>
+<button type="button" id="copy-breakdown">Copiar mi desglose</button>
+<span id="breakdown-status" role="status"></span>
+</details>
+</section>
+<section class="card" aria-label="Oferta de la biblioteca">
+<h2>Muestra gratuita de 3 instrucciones de IA y acceso a la biblioteca completa de 50</h2>
+<p>Para comenzar, puede copiar hoy mismo tres instrucciones de la biblioteca:</p>
+<ol><li><strong>Primer correo de seguimiento de una cotización.</strong> Escribe un correo breve y cordial para dar seguimiento a una cotización que le envié a {{customer_name}} para el trabajo {{job}}. Menciona {{estimate_total}} y un detalle específico del alcance del trabajo. Pregunta si tiene dudas y propón dos horarios para una llamada.…</li><li><strong>Preguntas para aclarar detalles antes de cotizar.</strong> Antes de preparar una cotización para {{job_type}}, enumera las 8 preguntas que debo hacerle a {{customer_name}} para que la cotización sea precisa y no haya sorpresas después. Agrúpalas por condiciones del lugar, materiales, plazos y aprob…</li><li><strong>Resumen de cotización en una página.</strong> Convierte estas notas en un resumen claro de una página que el dueño de la vivienda pueda aprobar hoy: {{raw_notes}}. Incluye el alcance, las exclusiones, los materiales, el precio {{estimate_total}}, el anticipo y el período previsto para iniciar. Usa un lenguaje sencillo y una clara…</li></ol>
+<p><a class="btn primary" href="/go/vault">Acceder a la biblioteca completa de 50 instrucciones</a></p>
+<p>¿Todavía no quiere acceder a la biblioteca completa? <a href="/free-sample.html">Empiece con la muestra gratuita de 3 instrucciones →</a></p>
+<p class="small">El enlace a la biblioteca es un enlace de afiliado. Consulte nuestro <a href="/disclosure.html">aviso de afiliación</a>.</p>
+</section>
+<section><h2>Más herramientas</h2><ul><li><a href="/tools/section-179-tax.html">Calculadora de ahorro fiscal de la Sección 179</a></li><li><a href="/tools/profit-margin.html">Calculadora de margen de ganancia</a></li><li><a href="/tools/missed-call-leak.html">Calculadora de pérdidas por llamadas no atendidas</a></li><li><a href="/tools/crm-roi.html">Calculadora del retorno de inversión del CRM</a></li><li><a href="/tools/rental-fee-saver.html">Calculadora de ahorro en comisiones de alquiler</a></li><li><a href="/tools/estimate-follow-up.html">Calculadora de seguimiento de cotizaciones</a></li><li><a href="/tools/no-show-cost.html">Calculadora del costo de las inasistencias</a></li><li><a href="/tools/review-revenue.html">Calculadora de ingresos por reseñas</a></li><li><a href="/tools/scope-creep-cost.html">Calculadora del costo de la ampliación del alcance</a></li><li><a href="/tools/warranty-callback-cost.html">Calculadora del costo de las visitas por garantía</a></li><li><a href="/tools/estimate-options-builder.html">Generador de opciones de cotización</a></li><li><a href="/tools/billable-utilization.html">Calculadora de utilización facturable</a></li><li><a href="/tools/customer-reactivation.html">Calculadora de reactivación de clientes</a></li><li><a href="/tools/callback-root-cause.html">Registro de causas raíz de las visitas de seguimiento</a></li><li><a href="/tools/payment-recovery.html">Calculadora de recuperación de pagos fallidos</a></li><li><a href="/tools/dso-calculator.html">Calculadora de días promedio de cobro</a></li><li><a href="/tools/inventory-shrinkage.html">Calculadora de pérdidas de inventario</a></li><li><a href="/tools/supplier-price-increase.html">Calculadora de aumentos de precios de proveedores</a></li><li><a href="/tools/win-loss-debrief.html">Registro de análisis de ventas ganadas y perdidas</a></li></ul></section>
+<script>
+
+(function(){
+"use strict";
+var CFG={"pMin": 0, "pMax": 10000000, "pDef": 6000, "sMin": 0, "sMax": 40, "sDef": 15, "title": "Estimación de ahorro en comisiones de alquiler"};
+var pEl=document.getElementById("input-primary"),sEl=document.getElementById("input-secondary");
+var out=document.getElementById("result-total"),det=document.getElementById("result-detail");
+var barA=document.getElementById("chart-bar-a"),barB=document.getElementById("chart-bar-b");
+var labA=document.getElementById("chart-label-a"),labB=document.getElementById("chart-label-b");
+var valA=document.getElementById("chart-value-a"),valB=document.getElementById("chart-value-b");
+var fb=document.getElementById("breakdown-fallback"),share=document.getElementById("share-link");
+var status=document.getElementById("copy-status"),status2=document.getElementById("breakdown-status");
+function num(v,min,max,d){var n=Number(v);return isFinite(n)?Math.min(max,Math.max(min,n)):d;}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function pct(n){return n.toFixed(1)+"%";}
+function compute(p,s){var now=p*s/100;var direct=p*0.03;var save=Math.max(0,now-direct);return{total:money(save)+" de ahorro al mes",detail:"Con una comisión del "+pct(s)+" usted paga "+money(now)+" sobre "+money(p)+" en ingresos. Con el 3% de referencia para reservas directas, el costo sería de "+money(direct)+", con una diferencia de "+money(save)+" al mes y "+money(save*12)+" al año, antes de los gastos de marketing para atraer huéspedes que reserven directamente.",aAmt:now,bAmt:direct,aLabel:"Comisión actual",bLabel:"Reservas directas al 3%",aValue:money(now),bValue:money(direct)};}
+var params=new URLSearchParams(window.location.search);
+if(params.has("p"))pEl.value=String(num(params.get("p"),CFG.pMin,CFG.pMax,CFG.pDef));
+if(params.has("s"))sEl.value=String(num(params.get("s"),CFG.sMin,CFG.sMax,CFG.sDef));
+function shareUrl(p,s){var u=new URL(window.location.href);u.searchParams.set("p",String(p));u.searchParams.set("s",String(s));return u;}
+function update(){
+var p=num(pEl.value,CFG.pMin,CFG.pMax,CFG.pDef),s=num(sEl.value,CFG.sMin,CFG.sMax,CFG.sDef);
+var r=compute(p,s);
+out.textContent=r.total;det.textContent=r.detail;
+var mx=Math.max(1,Number(r.aAmt)||0,Number(r.bAmt)||0);
+var hA=Math.max(2,(Number(r.aAmt)||0)/mx*100),hB=Math.max(2,(Number(r.bAmt)||0)/mx*100);
+barA.setAttribute("height",String(hA));barA.setAttribute("y",String(130-hA));
+barB.setAttribute("height",String(hB));barB.setAttribute("y",String(130-hB));
+labA.textContent=r.aLabel;labB.textContent=r.bLabel;valA.textContent=r.aValue;valB.textContent=r.bValue;
+var u=shareUrl(p,s);
+share.value=u.toString();
+try{window.history.replaceState(null,"",u);}catch(e){}
+fb.value=CFG.title+"\nIngresos mensuales por reservas ($): "+p+"\nComisión actual de la plataforma (%): "+s+"\n"+r.total+"\n"+r.detail+"\nEnlace: "+u.toString();
+}
+pEl.addEventListener("input",update);sEl.addEventListener("input",update);
+async function copyText(text,el,msg){
+try{await navigator.clipboard.writeText(text);el.textContent=msg;}
+catch(e){el.textContent="Copie el contenido del recuadro en esta página.";}
+}
+document.getElementById("copy-share").addEventListener("click",function(){copyText(share.value,status,"Enlace copiado. Péguelo donde quiera para volver a abrir este mismo resultado.");});
+document.getElementById("copy-breakdown").addEventListener("click",function(){copyText(fb.value,status2,"Desglose copiado.");});
+update();
+})();
+
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<nav aria-label="Información legal"><a href="/privacy.html">Privacidad</a><a href="/terms.html">Términos</a><a href="/disclosure.html">Aviso de afiliación</a><a href="/vault.html">Biblioteca</a></nav>
+<p class="small">Estas cifras son solo estimaciones y no constituyen asesoramiento fiscal, legal ni financiero. Verifique las cifras aplicables a su situación antes de tomar una decisión.</p>
+</div></footer>
+</body>
+</html>
