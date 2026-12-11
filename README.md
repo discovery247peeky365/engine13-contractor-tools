@@ -4,6 +4,16 @@
 
 Live tools: https://engine13-site.discoverrecovery365.workers.dev
 
+## Screenshots
+
+|  |  |
+|---|---|
+| ![Engine13 Tools home](images/og-index.png) | ![Profit Margin Calculator](images/og-profit-margin.png) |
+| ![Missed Call Leak Calculator](images/og-missed-call-leak.png) | ![Estimate Follow-Up Calculator](images/og-estimate-follow-up.png) |
+| ![Warranty Callback Cost Calculator](images/og-warranty-callback-cost.png) | ![Days Sales Outstanding Calculator](images/og-dso-calculator.png) |
+
+Full set of calculator preview images: [`images/`](images). Live interactive versions: https://engine13-site.discoverrecovery365.workers.dev
+
 ## Free tools (no sign-up, runs in your browser)
 
 17 two-number calculators plus 2 trackers, built for contractors and small
@@ -61,6 +71,8 @@ tool. Checkout, delivery, and refunds are handled by Whop under its terms.
 The buy link is an affiliate/seller link — see the live site's Disclosure
 page. Estimates on the free tools are planning estimates, not tax,
 legal, or financial advice._
+
+Questions? See [docs/FAQ.md](docs/FAQ.md).
 
 ## Who this is for
 
