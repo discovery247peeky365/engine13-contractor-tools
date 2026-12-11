@@ -1,0 +1,66 @@
+# Engine13 Contractor Tools — Free Calculators + AI Script Vault
+
+**Free contractor calculators, a free sample pack, and the full 50-prompt AI automation vault.**
+
+Live tools: https://engine13-site.discoverrecovery365.workers.dev
+
+## Free tools (no sign-up, runs in your browser)
+
+17 two-number calculators plus 2 trackers, built for contractors and small
+service businesses:
+
+- **Estimates & follow-up:** Estimate Follow-Up, Estimate Options Builder, Scope Creep Cost
+- **Calls & scheduling:** Missed Call Leak, No-Show Cost, Warranty Callback Cost, Customer Reactivation, Callback Root-Cause Tracker, Win/Loss Debrief Tracker
+- **Money:** Profit Margin, DSO (Days Sales Outstanding), Failed Payment Recovery, Inventory Shrinkage, Supplier Price Increase, CRM ROI, Billable Utilization
+- **Property & tax:** Rental Fee Saver, Section 179 Tax Savings (planning estimate — confirm with your tax professional)
+
+Every calculator produces a shareable link and a copyable breakdown.
+Your inputs stay in your browser.
+
+## Free download
+
+**`free-sample-pack.zip`** (in [Releases](https://github.com/discovery247peeky365/engine13-contractor-tools/releases))
+— 3 free vault prompts plus printable minis: open-estimates tracker,
+no-show log, December cash-flow checklist, maintenance-plan one-pager,
+proposal options sheet, reactivation segments, payment-recovery log,
+DSO aging snapshot, inventory count, and a price-increase notice template.
+
+Also in this repo: `SAMPLE-winter-emergency-pack.md` — an excerpt of the
+seasonal Winter Emergency Profit Pack (intake triage + safety rules).
+
+## The full vault — $27 on Whop
+
+**2026 Contractor & Small Business AI Automation Vault**
+https://whop.com/tradeprofitlab/2026-contractor-small-business-ai-automation-vault
+
+50 copy-paste prompts (estimates & follow-up, missed calls & lead
+response, reviews & referrals, hiring/training/SOPs, owner finance),
+5 workflow blueprints, a 15-minute HTML quickstart, and 20+ bonus packs:
+7-touch follow-up sequence, 30-day owner tracker, no-show & reviews
+playbook, December cash-flow checklist, phone scripts, maintenance-plan
+kit, hiring scorecard, proposal templates, winter surge staffing,
+reactivation sprint, emergency-fee worksheet, payment-recovery kit,
+seasonal tune-up campaign, crew scoreboard, invoicing cadence kit,
+referral partner kit, year-in-numbers review, inventory stocking
+worksheet, warranty welcome kit, waitlist playbook, Spanish EN/ES
+message pack, and a supplier price-increase kit.
+
+_Templates and guides, not done-for-you automation. No income, lead, or
+revenue guarantees. Review every AI output before sending; never paste
+passwords, payment details, or private customer data into a public AI
+tool. Checkout, delivery, and refunds are handled by Whop under its terms.
+The buy link is an affiliate/seller link — see the live site's Disclosure
+page. Estimates on the free tools are planning estimates, not tax,
+legal, or financial advice._
+
+## Who this is for
+
+Contractors and small service businesses who send estimates, answer (or
+miss) calls, chase reviews, and run a crew — and want editable templates
+instead of a blank page.
+
+Not for anyone expecting done-for-you automation, guaranteed customers,
+or professional tax/legal/financial advice.
+
+---
+Engine13 Tools · Free calculators at the live link above · Full vault on Whop
